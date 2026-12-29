@@ -240,7 +240,25 @@ function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidd
 function shareText(){
  return `我测出了自己的商业思维类型：${activeProfile.name}。${activeProfile.quote}\n你也来测一测：${location.href}`;
 }
-function roundedRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function roundedRect(ctx,x,y,w,h,r){
+ // 兼容部分微信 iOS WebView：CanvasRenderingContext2D.roundRect 并非所有版本都支持
+ const radius=Math.max(0,Math.min(r,w/2,h/2));
+ ctx.beginPath();
+ if(typeof ctx.roundRect==="function"){
+  ctx.roundRect(x,y,w,h,radius);
+ }else{
+  ctx.moveTo(x+radius,y);
+  ctx.lineTo(x+w-radius,y);
+  ctx.arcTo(x+w,y,x+w,y+radius,radius);
+  ctx.lineTo(x+w,y+h-radius);
+  ctx.arcTo(x+w,y+h,x+w-radius,y+h,radius);
+  ctx.lineTo(x+radius,y+h);
+  ctx.arcTo(x,y+h,x,y+h-radius,radius);
+  ctx.lineTo(x,y+radius);
+  ctx.arcTo(x,y,x+radius,y,radius);
+  ctx.closePath();
+ }
+}
 function makeResultCanvas(){
  const c=document.createElement("canvas");c.width=1080;c.height=1350;
  const ctx=c.getContext("2d"),p=activeProfile;
@@ -280,7 +298,12 @@ $("save-image").onclick=()=>{
   // 微信内置浏览器对 a[download] 的处理常会进入文件预览/文件转发，
   // 因此不再触发下载，而是在网页中展示真正的图片，供用户长按保存。
   const c=makeResultCanvas();
-  $("result-image").src=c.toDataURL("image/png");
+  if(!c || typeof c.toDataURL!=="function") throw new Error("当前浏览器不支持 Canvas 图片导出");
+  const ctx=c.getContext("2d");
+  if(!ctx) throw new Error("无法创建 Canvas 绘图环境");
+  const imageData=c.toDataURL("image/png");
+  if(!imageData || imageData==="data:,") throw new Error("图片数据为空");
+  $("result-image").src=imageData;
   $("share-grid").classList.add("hidden");
   $("image-preview-panel").style.display="block";
   $("tip").textContent="保存后，从微信相册选择图片发送给朋友或发布朋友圈。";
