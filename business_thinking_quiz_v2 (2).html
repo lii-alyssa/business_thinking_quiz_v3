@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8ff">
+<title>你的商业思维是哪一型？</title>
+<style>
+:root{
+  --ink:#172642;--muted:#68758d;--paper:#f7f8ff;--line:#e6e9f2;
+  --blue:#4263eb;--purple:#7950d8;--orange:#ff8a4c;--yellow:#ffd166;
+  --mint:#55c6a8;--pink:#ff7da8;--shadow:0 18px 50px rgba(47,61,112,.10)
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+ radial-gradient(circle at 8% 8%,rgba(255,209,102,.25),transparent 22rem),
+ radial-gradient(circle at 92% 18%,rgba(121,80,216,.13),transparent 24rem),
+ linear-gradient(180deg,#f9faff,#f4f7ff);
+ color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(100% - 28px,680px);margin:22px auto 44px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:0 4px 14px;color:#71809b;font-size:12px;font-weight:800;letter-spacing:.14em}
+.brand-dot{display:inline-flex;align-items:center;gap:8px;letter-spacing:.04em}
+.brand-dot i{display:inline-block;width:10px;height:10px;border-radius:4px;background:linear-gradient(135deg,var(--orange),var(--pink));transform:rotate(18deg)}
+.card{position:relative;overflow:hidden;background:rgba(255,255,255,.94);border:1px solid rgba(226,231,243,.95);border-radius:28px;padding:clamp(22px,5vw,38px);box-shadow:var(--shadow)}
+.kicker{font-size:12px;letter-spacing:.16em;color:var(--blue);font-weight:850}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.16;margin:16px 0 14px;color:var(--ink);letter-spacing:-.04em}
+.lead{font-size:15px;line-height:1.85;color:var(--muted);margin:0 0 22px}
+.hero-art{position:relative;min-height:210px;border-radius:24px;padding:24px;overflow:hidden;background:linear-gradient(130deg,#4263eb 0%,#7455d7 58%,#9c63d8 100%);color:white;margin:24px 0}
+.hero-art:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.13);right:-35px;top:-62px}
+.hero-art:after{content:"";position:absolute;width:100px;height:100px;border:18px solid rgba(255,209,102,.85);border-radius:28px;right:40px;bottom:-48px;transform:rotate(24deg)}
+.hero-copy{position:relative;z-index:1;max-width:82%}
+.hero-art small{font-size:11px;letter-spacing:.14em;font-weight:800;color:#e7eaff}
+.hero-art strong{display:block;font-size:clamp(22px,5vw,29px);line-height:1.35;margin:13px 0}
+.hero-art p{font-size:13px;line-height:1.7;color:#f1efff;margin:0}
+.hero-sticker{position:absolute;z-index:1;right:22px;top:72px;font-size:55px;filter:drop-shadow(0 8px 12px rgba(20,20,60,.18));transform:rotate(10deg)}
+.primary{border:0;border-radius:16px;background:linear-gradient(100deg,#4263eb,#7652d5);color:#fff;padding:16px 20px;font-weight:800;width:100%;box-shadow:0 9px 20px rgba(75,91,214,.22);transition:transform .15s,filter .15s}
+.primary:active,.secondary:active,.option:active{transform:scale(.985)}
+.primary:disabled{opacity:.42;box-shadow:none;cursor:not-allowed}
+.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:13px 16px;width:100%;margin-top:10px;font-weight:700}
+.note{font-size:12px;color:#8490a5;line-height:1.75;margin:16px 0 0}
+.progress-row{display:flex;justify-content:space-between;align-items:center;color:#75819a;font-size:13px;font-weight:700;margin-bottom:10px}
+.track{height:9px;background:#edf0f8;border-radius:99px;overflow:hidden;margin-bottom:28px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--yellow),var(--mint));border-radius:99px;transition:width .25s}
+.question{font-size:clamp(21px,5vw,26px);line-height:1.5;color:var(--ink);font-weight:850;margin:0 0 20px}
+.question-label{display:inline-block;background:#fff1e9;color:#e66c32;padding:6px 11px;border-radius:99px;font-size:11px;font-weight:850;margin-bottom:13px;letter-spacing:.08em}
+.options{display:grid;gap:11px}
+.option{display:flex;align-items:center;gap:13px;border:1.5px solid #e8ebf4;background:#fff;border-radius:17px;text-align:left;padding:15px;line-height:1.55;color:#34415b;transition:.15s;width:100%;font-weight:600}
+.option .option-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:#f0f3ff;font-size:19px}
+.option:nth-child(2) .option-icon{background:#fff3e9}.option:nth-child(3) .option-icon{background:#e9faf4}.option:nth-child(4) .option-icon{background:#fff0f5}
+.option.selected{border:2px solid var(--blue);background:#f2f4ff;padding:14.5px;box-shadow:0 5px 16px rgba(66,99,235,.09)}
+.nav{display:flex;gap:10px;margin-top:24px}.nav button{flex:1}
+.result-banner{border-radius:22px;padding:22px;color:white;position:relative;overflow:hidden;margin:18px 0}
+.result-banner:after{content:"";position:absolute;width:130px;height:130px;border:17px solid rgba(255,255,255,.18);border-radius:40px;right:-28px;top:-45px;transform:rotate(28deg)}
+.result-eyebrow{font-size:11px;letter-spacing:.14em;font-weight:850;opacity:.86}
+.result-type{display:inline-block;padding:7px 12px;border-radius:99px;background:#fff;color:#34415b;font-size:13px;font-weight:800;margin-top:15px}
+.result-title{font-size:clamp(29px,7vw,38px);color:var(--ink);margin:15px 0 12px;line-height:1.25}
+.result-copy{font-size:15px;line-height:1.9;color:#526078}
+.quote{border-radius:17px;background:#fff8ed;border:1px solid #ffebc8;padding:16px 18px;margin:20px 0;color:#8b5b25;font-weight:800;line-height:1.7}
+.result-actions{display:grid;gap:10px;margin-top:22px}
+.result-actions .secondary{margin:0}
+footer{text-align:center;color:#9aa4b5;font-size:12px;margin:18px 0}
+.hidden{display:none!important}
+.modal-backdrop{position:fixed;inset:0;background:rgba(18,27,48,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:20}
+.modal{width:min(100%,520px);background:#fff;border-radius:26px 26px 20px 20px;padding:24px;box-shadow:0 20px 70px rgba(0,0,0,.25);max-height:88vh;overflow:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.modal-head h3{font-size:21px;margin:0}
+.close{border:0;background:#f0f2f8;border-radius:50%;width:36px;height:36px;font-size:22px;color:#59657b}
+.share-preview{border-radius:18px;padding:18px;color:white;background:linear-gradient(135deg,#4263eb,#7652d5);margin:16px 0}
+.share-preview small{font-size:10px;letter-spacing:.14em;font-weight:800;opacity:.85}
+.share-preview strong{display:block;font-size:25px;margin:12px 0 7px}
+.share-preview p{font-size:13px;line-height:1.65;margin:0;color:#f3f2ff}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share-grid button{border:1px solid #e7eaf2;border-radius:14px;background:#fff;padding:13px 10px;font-weight:750;color:#34415b}
+.share-grid button span{display:block;font-size:22px;margin-bottom:5px}
+.image-preview-panel{display:none;margin-top:14px;text-align:center}
+.image-preview-panel img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #e6e9f2;user-select:none;-webkit-user-select:none;-webkit-touch-callout:default}
+.image-preview-panel p{font-size:13px;line-height:1.7;color:#68758d;margin:10px 0}
+.tip{background:#f4f7ff;border-radius:14px;padding:13px 15px;font-size:12px;line-height:1.7;color:#68758d;margin-top:13px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1e2a45;color:#fff;padding:11px 17px;border-radius:99px;font-size:13px;z-index:40;box-shadow:0 8px 25px rgba(0,0,0,.18)}
+@media(max-width:480px){.wrap{margin-top:12px}.card{border-radius:23px}.hero-art{padding:20px;min-height:205px}.hero-sticker{right:15px;top:82px;font-size:45px}.hero-copy{max-width:88%}.option{padding:13px}.option.selected{padding:12.5px}.modal-backdrop{padding:8px}.modal{padding:20px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topline"><span class="brand-dot"><i></i> BUSINESS THINKING QUIZ</span><span>01 / DISCOVER</span></div>
+  <section class="card" id="intro">
+    <div class="kicker">A LITTLE TEST · A NEW DISCOVERY</div>
+    <h1>你的商业思维<br>是哪一型？</h1>
+    <p class="lead">7道生活化商业情境题，看看你面对市场、品牌、投资和团队决策时，习惯从哪里开始思考。</p>
+    <div class="hero-art">
+      <div class="hero-copy">
+        <small>3—5 MINUTES · NO RIGHT OR WRONG</small>
+        <strong>从日常选择，发现你的思考习惯。</strong>
+        <p>这是一份轻松的商业思维趣味画像，不是专业能力测评，也不代表职业能力高低。</p>
+      </div>
+      <div class="hero-sticker" aria-hidden="true">💡</div>
+    </div>
+    <button class="primary" id="start">开始测试　→</button>
+    <p class="note">无需填写姓名或联系方式。完成7道题，即可查看你的商业思维画像。</p>
+  </section>
+
+  <section class="card hidden" id="quiz">
+    <div class="progress-row"><span id="step">第1题 / 共7题</span><span id="pct">14%</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="question-label">QUICK CHOICE · 选择最接近你的想法</div>
+    <h2 class="question" id="question"></h2>
+    <div class="options" id="options"></div>
+    <div class="nav">
+      <button class="secondary" id="back">上一题</button>
+      <button class="primary" id="next" disabled>下一题 →</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="result">
+    <div class="kicker">YOUR BUSINESS THINKING PROFILE</div>
+    <div class="result-banner" id="result-banner">
+      <div class="result-eyebrow">YOUR THINKING STYLE</div>
+      <span class="result-type" id="type-label"></span>
+    </div>
+    <h2 class="result-title" id="type-name"></h2>
+    <div class="result-copy" id="description"></div>
+    <div class="quote" id="quote"></div>
+    <p class="note">这份结果仅用于趣味探索，反映的是本次答题中的选择倾向，不是专业测评或职业能力结论。</p>
+    <div class="result-actions">
+      <button class="primary" id="share">分享我的结果　↗</button>
+      <button class="secondary" id="restart">再测一次</button>
+    </div>
+  </section>
+  <footer>商业思维趣味测试 · 发现思考习惯，探索职业可能</footer>
+</main>
+
+<div class="modal-backdrop hidden" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title">
+  <div class="modal">
+    <div class="modal-head"><h3 id="share-title">把你的结果分享出去</h3><button class="close" id="close-modal" aria-label="关闭">×</button></div>
+    <p class="note" style="margin-top:0">保存结果卡片，或复制链接发给朋友，邀请TA也来测一测。</p>
+    <div class="share-preview" id="share-preview">
+      <small>MY BUSINESS THINKING PROFILE</small>
+      <strong id="preview-name">商业策略分析型</strong>
+      <p id="preview-quote">先看清市场，再决定哪片领域值得开路。</p>
+    </div>
+    <div class="share-grid" id="share-grid">
+      <button id="save-image"><span>🖼️</span>生成结果图片</button>
+      <button id="copy-link"><span>🔗</span>复制测试链接</button>
+      <button id="copy-text"><span>✍️</span>复制分享文案</button>
+      <button id="wechat-guide"><span>💬</span>微信分享指引</button>
+    </div>
+    <div class="image-preview-panel" id="image-preview-panel">
+      <img id="result-image" alt="我的商业思维画像结果卡片">
+      <p>请长按上方图片，选择“保存图片”保存到手机相册。<br>保存后即可在微信聊天或朋友圈中作为图片发送。</p>
+      <button class="secondary" id="back-to-share">返回分享选项</button>
+    </div>
+    <div class="tip">小提示：保存图片后，可在微信聊天或朋友圈中发送。复制链接后，朋友打开即可重新测试。</div>
+  </div>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+const questions = [
+ {q:"你和朋友开了一家虚拟奶茶店，第一天生意不太好，你会先做什么？",a:[
+  ["看看竞争对手最近做了什么活动","market","🔎"],
+  ["观察顾客喜欢什么口味和包装","insight","🧋"],
+  ["算算成本、定价和每天要卖多少杯","data","📊"],
+  ["先推出一个新活动，快速试试看","action","🚀"]]},
+ {q:"你看到一个最近突然走红的新消费品牌，最想知道什么？",a:[
+  ["它为什么突然受到大家欢迎？","insight","✨"],
+  ["它的竞争对手和市场位置如何？","market","🧭"],
+  ["它的销售额、利润和增长是否真实？","data","💹"],
+  ["如果我来做，能不能快速复制一个创意？","action","⚡"]]},
+ {q:"如果团队要参加一场商业比赛，你最愿意承担哪项任务？",a:[
+  ["研究案例，寻找关键机会","market","🗺️"],
+  ["设计用户调研，理解消费者","insight","🧑‍🤝‍🧑"],
+  ["整理数据，搭建分析模型","data","📈"],
+  ["推进分工，完成方案和展示","action","🎯"]]},
+ {q:"朋友准备投资一家新开的咖啡店，你最想先了解什么？",a:[
+  ["周边市场和竞争店铺情况","market","🏙️"],
+  ["目标顾客是谁，为什么会来？","insight","☕"],
+  ["预计投入多少，多久能回本？","data","🧮"],
+  ["现在能做什么测试，验证客流？","action","🧪"]]},
+ {q:"你在网上看到一家公司公布了漂亮的业绩，你通常会怎么做？",a:[
+  ["看看它所在行业最近发生了什么","market","🌐"],
+  ["了解它的产品和客户是否真的受欢迎","insight","💬"],
+  ["找找财务数据，验证业绩表现","data","📑"],
+  ["研究它接下来可能采取什么行动","action","🏁"]]},
+ {q:"假设你有一个周末，可以深入研究一个商业话题，你会选择？",a:[
+  ["一个行业未来会出现哪些新机会？","market","🔭"],
+  ["消费者为什么喜欢某个品牌？","insight","💗"],
+  ["一家企业到底是怎么赚钱的？","data","💰"],
+  ["怎样把一个商业想法变成实际项目？","action","🛠️"]]},
+ {q:"一次小组讨论中，大家对方案意见不一致，你更可能怎么做？",a:[
+  ["分析每个方案的长期价值","market","♟️"],
+  ["回到用户需求，看看谁更理解顾客","insight","👀"],
+  ["列出数据和依据，比较方案","data","📋"],
+  ["先做一个小实验，用结果推动讨论","action","🌱"]]}
+];
+const profiles = {
+ market:{name:"商业策略分析型",tag:"善于看市场与寻找机会",quote:"先看清市场，再决定哪片领域值得开路。",desc:"你习惯从竞争格局、行业变化和长期价值中寻找线索。比起只关注眼前热度，你更愿意先理解一件事发生的背景，再判断机会在哪里。",color:["#4263eb","#7950d8"]},
+ insight:{name:"市场洞察型",tag:"善于理解用户与需求",quote:"理解人们为什么选择，才能理解商业为什么发生。",desc:"你容易关注消费者的感受、偏好和真实需求。你会想知道一个产品为什么被喜欢，也愿意从用户视角重新审视商业问题。",color:["#f27b65","#f5a64a"]},
+ data:{name:"数据逻辑分析型",tag:"善于用数据验证判断",quote:"让判断有依据，让想法经得起数字检验。",desc:"你倾向于把问题拆开，用成本、收益、数据和证据来判断。面对看起来很好的机会，你会进一步确认它是否真的可行。",color:["#20a889","#48b9c4"]},
+ action:{name:"行动实践型",tag:"善于尝试与推动落地",quote:"先迈出一步，在行动中找到答案。",desc:"你喜欢把想法变成具体行动，通过尝试、反馈和调整推进事情。面对不确定的问题，你往往愿意先做一个小实验，再根据结果继续优化。",color:["#e45b9a","#9b63d8"]}
+};
+let current=0, answers=Array(questions.length).fill(null), activeProfile=null;
+const $=id=>document.getElementById(id);
+function show(id){["intro","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function render(){
+ const item=questions[current];
+ $("step").textContent=`第${current+1}题 / 共${questions.length}题`;
+ $("pct").textContent=`${Math.round((current+1)/questions.length*100)}%`;
+ $("fill").style.width=`${(current+1)/questions.length*100}%`;
+ $("question").textContent=item.q;
+ $("options").innerHTML="";
+ item.a.forEach(([label,key,emoji],i)=>{
+  const b=document.createElement("button");b.className="option"+(answers[current]===i?" selected":"");
+  const icon=document.createElement("span");icon.className="option-icon";icon.textContent=emoji;
+  const txt=document.createElement("span");txt.textContent=label;
+  b.append(icon,txt);b.onclick=()=>{answers[current]=i;renderOptions();};$("options").appendChild(b);
+ });
+ $("back").style.visibility=current===0?"hidden":"visible";
+ $("next").textContent=current===questions.length-1?"查看我的结果　✦":"下一题　→";
+ $("next").disabled=answers[current]===null;
+}
+function renderOptions(){
+ [...$("options").children].forEach((b,i)=>b.classList.toggle("selected",answers[current]===i));
+ $("next").disabled=answers[current]===null;
+}
+function finish(){
+ const scores={market:0,insight:0,data:0,action:0};
+ answers.forEach((choice,i)=>scores[questions[i].a[choice][1]]++);
+ const winner=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0],p=profiles[winner];
+ activeProfile=p;
+ $("type-label").textContent=p.tag;$("type-name").textContent=p.name;
+ $("description").textContent=p.desc;$("quote").textContent="“"+p.quote+"”";
+ $("result-banner").style.background=`linear-gradient(125deg,${p.color[0]},${p.color[1]})`;
+ $("preview-name").textContent=p.name;$("preview-quote").textContent=p.quote;
+ show("result");
+}
+function openShare(){$("share-modal").classList.remove("hidden");}
+function closeShare(){$("share-modal").classList.add("hidden");}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2300);}
+function shareText(){
+ return `我测出了自己的商业思维类型：${activeProfile.name}。${activeProfile.quote}\n你也来测一测：${location.href}`;
+}
+function roundedRect(ctx,x,y,w,h,r){
+ // 兼容部分微信 iOS WebView：CanvasRenderingContext2D.roundRect 并非所有版本都支持
+ const radius=Math.max(0,Math.min(r,w/2,h/2));
+ ctx.beginPath();
+ if(typeof ctx.roundRect==="function"){
+  ctx.roundRect(x,y,w,h,radius);
+ }else{
+  ctx.moveTo(x+radius,y);
+  ctx.lineTo(x+w-radius,y);
+  ctx.arcTo(x+w,y,x+w,y+radius,radius);
+  ctx.lineTo(x+w,y+h-radius);
+  ctx.arcTo(x+w,y+h,x+w-radius,y+h,radius);
+  ctx.lineTo(x+radius,y+h);
+  ctx.arcTo(x,y+h,x,y+h-radius,radius);
+  ctx.lineTo(x,y+radius);
+  ctx.arcTo(x,y,x+radius,y,radius);
+  ctx.closePath();
+ }
+}
+function makeResultCanvas(){
+ const c=document.createElement("canvas");c.width=1080;c.height=1350;
+ const ctx=c.getContext("2d"),p=activeProfile;
+ const grad=ctx.createLinearGradient(0,0,1080,1350);grad.addColorStop(0,p.color[0]);grad.addColorStop(1,p.color[1]);
+ ctx.fillStyle="#f5f7ff";ctx.fillRect(0,0,c.width,c.height);
+ ctx.fillStyle=grad;roundedRect(ctx,54,54,972,1242,48);ctx.fill();
+ ctx.fillStyle="rgba(255,255,255,.12)";ctx.beginPath();ctx.arc(930,170,190,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle="rgba(255,255,255,.25)";ctx.lineWidth=28;roundedRect(ctx,760,70,220,220,55);ctx.stroke();
+ ctx.fillStyle="#fff";ctx.font="800 30px sans-serif";ctx.fillText("MY BUSINESS THINKING PROFILE",112,160);
+ ctx.font="700 26px sans-serif";ctx.fillStyle="rgba(255,255,255,.86)";ctx.fillText("你的商业思维是哪一型？",112,245);
+ ctx.fillStyle="#fff";ctx.font="900 68px sans-serif";wrapCanvasText(ctx,p.name,112,390,820,92);
+ ctx.fillStyle="rgba(255,255,255,.93)";ctx.font="600 34px sans-serif";wrapCanvasText(ctx,p.tag,112,570,820,56);
+ ctx.fillStyle="rgba(255,255,255,.92)";ctx.font="500 34px sans-serif";wrapCanvasText(ctx,p.desc,112,710,820,62);
+ ctx.fillStyle="#fff4df";roundedRect(ctx,100,1040,880,150,28);ctx.fill();
+ ctx.fillStyle="#8a5b2b";ctx.font="700 31px sans-serif";wrapCanvasText(ctx,"“"+p.quote+"”",140,1100,800,48);
+ ctx.fillStyle="rgba(255,255,255,.82)";ctx.font="500 23px sans-serif";ctx.fillText("3—5分钟趣味测试 · 转发测试链接，邀请朋友一起发现思考习惯",112,1245);
+ return c;
+}
+function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){
+ let line="",yy=y;
+ for(const ch of text){
+  const test=line+ch;
+  if(ctx.measureText(test).width>maxWidth && line){ctx.fillText(line,x,yy);line=ch;yy+=lineHeight;}
+  else line=test;
+ }
+ if(line)ctx.fillText(line,x,yy);
+}
+$("start").onclick=()=>{current=0;answers=Array(questions.length).fill(null);show("quiz");render();};
+$("back").onclick=()=>{if(current>0){current--;render();}};
+$("next").onclick=()=>{if(answers[current]===null)return;if(current<questions.length-1){current++;render();}else finish();};
+$("restart").onclick=()=>{answers=Array(questions.length).fill(null);current=0;show("quiz");render();};
+$("share").onclick=openShare;$("close-modal").onclick=closeShare;
+$("share-modal").addEventListener("click",e=>{if(e.target===$("share-modal"))closeShare();});
+$("save-image").onclick=()=>{
+ if(!activeProfile)return;
+ try{
+  // 微信内置浏览器对 a[download] 的处理常会进入文件预览/文件转发，
+  // 因此不再触发下载，而是在网页中展示真正的图片，供用户长按保存。
+  const c=makeResultCanvas();
+  if(!c || typeof c.toDataURL!=="function") throw new Error("当前浏览器不支持 Canvas 图片导出");
+  const ctx=c.getContext("2d");
+  if(!ctx) throw new Error("无法创建 Canvas 绘图环境");
+  const imageData=c.toDataURL("image/png");
+  if(!imageData || imageData==="data:,") throw new Error("图片数据为空");
+  $("result-image").src=imageData;
+  $("share-grid").classList.add("hidden");
+  $("image-preview-panel").style.display="block";
+  $("tip").textContent="保存后，从微信相册选择图片发送给朋友或发布朋友圈。";
+  toast("图片已生成，请长按图片保存到相册");
+ }catch(e){toast("图片生成失败，请稍后重试");}
+};
+$("back-to-share").onclick=()=>{
+ $("image-preview-panel").style.display="none";
+ $("share-grid").classList.remove("hidden");
+};
+$("copy-link").onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.href);toast("测试链接已复制，可以粘贴到微信");}
+ catch(e){toast("请复制浏览器地址栏中的链接");}
+};
+$("copy-text").onclick=async()=>{
+ try{await navigator.clipboard.writeText(shareText());toast("分享文案已复制");}
+ catch(e){toast("复制失败，请稍后重试");}
+};
+$("wechat-guide").onclick=()=>toast("点击“生成结果图片”，再长按图片保存到相册；随后从微信相册发送");
+</script>
+</body>
+</html>
